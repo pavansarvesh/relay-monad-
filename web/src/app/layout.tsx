@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Outfit, Instrument_Serif, IBM_Plex_Mono } from 'next/font/google'
+import { Outfit, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
 
@@ -24,13 +24,14 @@ const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   variable: '--font-instrument-serif',
   display: 'swap',
+  weight: '400',
 })
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  variable: '--font-ibm-plex-mono',
-  display: 'swap',
-})
+// const ibmPlexMono = IBM_Plex_Mono({
+//   subsets: ['latin'],
+//   variable: '--font-ibm-plex-mono',
+//   display: 'swap',
+// })
 
 export default function RootLayout({
   children,
@@ -44,7 +45,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={`${outfit.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} font-sans antialiased`}>
+      <body className={`${outfit.variable} ${instrumentSerif.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

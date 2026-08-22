@@ -1,3 +1,13 @@
 packages:
   - "contracts"
   - "web"
+allowBuilds:
+  '@reown/appkit': true
+  bigint-buffer: true
+  bufferutil: true
+  es5-ext: true
+  keccak: true
+  protobufjs: true
+  secp256k1: true
+  tiny-secp256k1: true
+  utf-8-validate: true

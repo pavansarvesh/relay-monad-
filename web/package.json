@@ -16,8 +16,8 @@
     "viem": "^2.21.35",
     "wagmi": "^2.13.0",
     "@tanstack/react-query": "^5.59.0",
-    "@getpara/react-sdk": "^2.0.0",
-    "@getpara/evm-wallet-connectors": "^2.0.0",
+    "@getpara/react-sdk": "^3.15.0",
+    "@getpara/evm-wallet-connectors": "^3.15.0",
     "@radix-ui/react-avatar": "^1.1.1",
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-dropdown-menu": "^2.1.2",
@@ -30,7 +30,12 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.451.0",
     "tailwind-merge": "^2.5.4",
-    "zustand": "^5.0.1"
+    "zustand": "^5.0.1",
+    "@x402/evm": "^2.23.0",
+    "@x402/core": "^2.23.0",
+    "ethers": "^6.12.0",
+    "@getpara/ethers-v6-integration": "^0.1.0",
+    "@farcaster/miniapp-sdk": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",

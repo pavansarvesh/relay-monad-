@@ -16,7 +16,7 @@ contract SocialRegistry is Ownable {
         require(bytes(handle).length >= 3, "Handle too short");
         require(bytes(handle).length <= 32, "Handle too long");
         require(handleToAddress[handle] == address(0), "Handle taken");
-        require(addressToHandle[msg.sender] == "", "Already registered");
+        require(bytes(addressToHandle[msg.sender]).length == 0, "Already registered");
 
         handleToAddress[handle] = msg.sender;
         addressToHandle[msg.sender] = handle;
@@ -34,7 +34,7 @@ contract SocialRegistry is Ownable {
         require(handleToAddress[newHandle] == address(0), "Handle taken");
 
         string memory oldHandle = addressToHandle[msg.sender];
-        require(oldHandle != "", "Not registered");
+        require(bytes(oldHandle).length != 0, "Not registered");
 
         delete handleToAddress[oldHandle];
         handleToAddress[newHandle] = msg.sender;
