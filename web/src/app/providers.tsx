@@ -1,41 +1,42 @@
-'use client'
+"use client";
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { WagmiConfig } from 'wagmi'
-import { paraWallet } from '@getpara/evm-wallet-connectors'
-import { http } from 'wagmi'
-import { monad, monadTestnet } from 'wagmi/chains'
-import { config } from '@/lib/wagmi'
-import { useState, useMemo } from 'react'
+import { ReactNode, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { WagmiProvider, createConfig, http } from "wagmi";
+import { injected, coinbaseWallet } from "wagmi/connectors";
+import { monad, monadTestnet } from "wagmi/chains";
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 1000 * 60,
-        refetchOnWindowFocus: false,
-      },
-    },
-  }))
+const wagmiConfig = createConfig({
+	chains: [monadTestnet, monad],
+	connectors: [
+		injected(),
+		coinbaseWallet({
+			appName: "Relay",
+		}),
+	],
+	transports: {
+		[monadTestnet.id]: http(),
+		[monad.id]: http(),
+	},
+	ssr: true,
+});
 
-  const wallet = paraWallet({
-    projectId: process.env.NEXT_PUBLIC_PARA_API_KEY!,
-    environment: 'beta' as const,
-  })
+export function Providers({ children }: { children: ReactNode }) {
+	const [queryClient] = useState(
+		() =>
+			new QueryClient({
+				defaultOptions: {
+					queries: {
+						staleTime: 60 * 1000,
+						refetchOnWindowFocus: false,
+					},
+				},
+			}),
+	);
 
-  const wagmiConfig = useMemo(() => {
-    return config({
-      chains: [monadTestnet, monad],
-      connectors: [wallet],
-      ssr: true,
-    })
-  }, [])
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <WagmiConfig config={wagmiConfig}>
-        {children}
-      </WagmiConfig>
-    </QueryClientProvider>
-  )
+	return (
+		<WagmiProvider config={wagmiConfig}>
+			<QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+		</WagmiProvider>
+	);
 }

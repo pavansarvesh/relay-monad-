@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Outfit, Instrument_Serif } from 'next/font/google'
+// import { Outfit, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
 
@@ -14,18 +14,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  display: 'swap',
-})
+// const outfit = Outfit({
+//   subsets: ['latin'],
+//   variable: '--font-outfit',
+//   display: 'swap',
+// })
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-instrument-serif',
-  display: 'swap',
-  weight: '400',
-})
+// const instrumentSerif = Instrument_Serif({
+//   subsets: ['latin'],
+//   variable: '--font-instrument-serif',
+//   display: 'swap',
+//   weight: '400',
+// })
 
 // const ibmPlexMono = IBM_Plex_Mono({
 //   subsets: ['latin'],
@@ -42,10 +42,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Removed Google Fonts preconnect to avoid network issues */}
       </head>
-      <body className={`${outfit.variable} ${instrumentSerif.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

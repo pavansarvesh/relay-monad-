@@ -30,9 +30,9 @@ const config: Config = {
         danger: '#c45c4a',
       },
       fontFamily: {
-        sans: ['var(--font-outfit)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-instrument-serif)', 'ui-serif', 'Georgia', 'serif'],
-        mono: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', '"Open Sans"', '"Helvetica Neue"', 'sans-serif'],
+        display: ['Georgia', 'serif'],
+        mono: ['SF Mono', 'Menlo', 'Monaco', 'Consolas', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
         sm: '8px',

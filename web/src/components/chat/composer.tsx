@@ -28,7 +28,7 @@ export function Composer({ from }: { from: PersonId }) {
         <p className="mb-2 flex items-center gap-1.5 px-1 text-[11px] text-pay">
           <Zap className="size-3" />
           Instant pay {pay.amount} MON
-          {pay.note ? ` · ${pay.note}` : ''}
+          {pay.note ? ` · ${pay.note}` : ""}
         </p>
       ) : null}
       <div className="flex items-center gap-2">
