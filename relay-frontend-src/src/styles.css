@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0b0c;
+  --color-foreground: #f2f0eb;
+  --color-surface: #141518;
+  --color-phone: #101114;
+  --color-card: #181a1e;
+  --color-muted: #1c1e22;
+  --color-muted-foreground: #8c8a84;
+  --color-border: rgb(242 240 235 / 12%);
+  --color-input: #0e0f11;
+  --color-primary: #e8e4dc;
+  --color-primary-foreground: #0a0b0c;
+  --color-secondary: #1c1e22;
+  --color-secondary-foreground: #f2f0eb;
+  --color-ring: #d8dce4;
+  --color-bubble: #1c1e22;
+  --color-pay: #5a9e78;
+  --color-pay-foreground: #07140c;
+  --color-danger: #c45c4a;
+
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
